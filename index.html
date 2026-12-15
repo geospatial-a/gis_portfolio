@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Anastasia Mokienko | Spatial Scientist & GIS Analyst — New Zealand</title>
+    <meta
+      name="description"
+      content="Explore Anastasia Mokienko’s GIS portfolio. New Zealand spatial analysis, remote sensing, Python automation, FME and interactive web maps. NZQA Level 7."
+    />
+    <link rel="canonical" href="https://cdtjkieghk.github.io/gis_portfolio/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="en_NZ" />
+    <meta property="og:title" content="Anastasia Mokienko | Spatial Scientist" />
+    <meta
+      property="og:description"
+      content="GIS, remote sensing and Earth observation. Explore spatial analysis, machine learning and interactive maps of New Zealand."
+    />
+    <meta property="og:url" content="https://cdtjkieghk.github.io/gis_portfolio/" />
+    <meta property="og:image" content="https://cdtjkieghk.github.io/gis_portfolio/assets/portfolio.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Anastasia Mokienko, Spatial Scientist. A 3D relief of the Southern Alps in New Zealand."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      try {
+        const t = localStorage.getItem('am-theme');
+        if (['dark', 'light'].includes(t)) document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <link rel="preload" href="assets/contours.svg" as="image" fetchpriority="high" />
+    <link rel="stylesheet" href="styles/site.css" />
+    <link rel="stylesheet" href="styles/viewers.css" />
+    <script defer src="scripts/icons.js"></script>
+    <script defer src="scripts/catalogue.js"></script>
+    <script defer src="scripts/expertise.js"></script>
+    <script defer src="scripts/viewer.js"></script>
+    <script defer src="scripts/site.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://cdtjkieghk.github.io/gis_portfolio/#author",
+            "name": "Anastasia Mokienko",
+            "url": "https://cdtjkieghk.github.io/gis_portfolio/",
+            "jobTitle": "Spatial Scientist",
+            "email": "anastasiamokienko28@gmail.com",
+            "sameAs": [
+              "https://github.com/cdtjkieghk",
+              "https://www.linkedin.com/in/anastasia-mokienko-4a57b5358"
+            ],
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "L. N. Gumilyov Eurasian National University"
+            },
+            "knowsAbout": [
+              "GIS",
+              "Spatial analysis",
+              "Earth observation",
+              "Remote sensing",
+              "Spatial ETL",
+              "FME",
+              "Web GIS",
+              "GeoAI",
+              "Python"
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "name": "Geospatial portfolio",
+            "author": { "@id": "https://cdtjkieghk.github.io/gis_portfolio/#author" },
+            "inLanguage": "en-NZ",
+            "url": "https://cdtjkieghk.github.io/gis_portfolio/",
+            "hasPart": [
+              {
+                "@type": "CreativeWork",
+                "name": "Jobseeker Support across New Zealand",
+                "description": "Spatiotemporal analysis and 3D visualisation of Jobseeker Support receipt, 2013–2026.",
+                "url": "https://cdtjkieghk.github.io/gis_portfolio/#case-jobseeker"
+              },
+              {
+                "@type": "CreativeWork",
+                "name": "Crop Classification with Sentinel-1",
+                "url": "https://github.com/cdtjkieghk/rsv"
+              },
+              {
+                "@type": "CreativeWork",
+                "name": "Uninhabited Territory in New Zealand",
+                "url": "https://cdtjkieghk.github.io/uninhabited-territory-in-New-Zealand/"
+              },
+              {
+                "@type": "CreativeWork",
+                "name": "New Zealand 2026 Election Map",
+                "url": "https://cdtjkieghk.github.io/nz-2026-election-map/"
+              },
+              {
+                "@type": "CreativeWork",
+                "name": "Urban Greening in Astana",
+                "url": "https://cdtjkieghk.github.io/gis_portfolio/#case-ndvi"
+              },
+              {
+                "@type": "CreativeWork",
+                "name": "Aotearoa — An Atlas of Middle-earth",
+                "url": "https://cdtjkieghk.github.io/new-zealand-middle-earth-atlas/"
+              },
+              {
+                "@type": "CreativeWork",
+                "name": "Interactive Travel Atlas",
+                "url": "https://cdtjkieghk.github.io/my_travels/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header id="header">
+      <div class="wrap bar">
+        <a class="brand" href="#overview" aria-label="A. Mokienko — home"
+          ><img src="assets/mark.svg" width="35" height="35" alt="" />A. Mokienko</a
+        >
+        <nav id="navigation" aria-label="Main">
+          <a href="#overview" aria-current="location">Overview</a>
+          <a href="#projects">Projects</a>
+          <a href="#expertise">Expertise</a>
+          <a href="#gallery">Map Gallery</a>
+          <a href="#about">About</a>
+          <a href="#qualifications">NZ Eligibility</a>
+          <a class="nav-cv" href="mailto:anastasiamokienko28@gmail.com?subject=CV%20request" aria-label="Request CV by email"
+            ><span data-icon="arrow-up-right"></span> <span><span class="mobile-word">Request </span>CV</span></a
+          >
+        </nav>
+        <div class="actions">
+          <button id="theme" class="square" aria-label="Switch colour theme">
+            <span data-icon="moon"></span>
+          </button>
+          <a class="button compact" href="#contact">Contact <span data-icon="arrow-up-right"></span></a>
+          <button
+            class="square"
+            id="menu"
+            aria-expanded="false"
+            aria-label="Open menu"
+            aria-controls="navigation"
+          >
+            <span data-icon="menu"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section id="overview" aria-labelledby="name">
+        <div class="contours"></div>
+        <div class="wrap hero">
+          <div class="intro">
+            <div class="eyebrow"><span class="dash"></span> Geospatial Portfolio</div>
+            <h1 id="name">Anastasia Mokienko</h1>
+            <p class="role">
+              <strong>Spatial Scientist</strong> <span class="pipe">|</span> GIS, Remote Sensing &amp; Earth
+              Observation
+            </p>
+            <p class="lead">
+              Turning complex spatial data into meaningful insights, interactive maps and intelligent
+              geospatial workflows.
+            </p>
+            <p class="stackline">
+              ArcGIS <span>·</span> Python <span>·</span> FME <span>·</span> GeoAI <span>·</span> Web GIS
+            </p>
+            <p class="availability">Available for geospatial opportunities in New Zealand</p>
+            <div class="credentials">
+              <a href="#assessment"
+                ><span data-icon="badge-check"></span
+                ><span>NZQA-Assessed <b>Level 7 Bachelor's Degree</b></span></a
+              >
+              <a href="#green-list"
+                ><span data-icon="graduation-cap"></span
+                ><span>New Zealand Green List <b>Tier 1 Occupation</b></span></a
+              >
+            </div>
+            <div class="ctas">
+              <a class="button primary" href="#projects"
+                >Explore Projects <span data-icon="arrow-down"></span
+              ></a>
+              <a class="button" href="mailto:anastasiamokienko28@gmail.com?subject=CV%20request"
+                ><span data-icon="arrow-up-right"></span>Request CV</a
+              >
+              <a
+                class="plain"
+                href="https://www.linkedin.com/in/anastasia-mokienko-4a57b5358"
+                target="_blank"
+                rel="noopener"
+                ><span data-icon="linkedin"></span> LinkedIn <span data-icon="arrow-up-right"></span
+              ></a>
+            </div>
+          </div>
+          <figure class="terrain" aria-label="Interactive relief of the Southern Alps">
+            <div class="terrain-view">
+              <img
+                id="relief"
+                src="assets/media/alps.webp"
+                srcset="assets/media/alps-small.webp 820w, assets/media/alps.webp 1680w"
+                sizes="(max-width: 800px) 96vw, 55vw"
+                width="1680"
+                height="955"
+                alt="Oblique, elevation-coloured model of the Southern Alps with Aoraki / Mount Cook above Lake Pukaki."
+                fetchpriority="high"
+              />
+              <div class="marker">
+                <span><b>Aoraki / Mount Cook</b><small>43.595° S &nbsp; 170.141° E</small></span>
+              </div>
+            </div>
+            <figcaption>
+              <div class="location"><span data-icon="map-pin"></span> Southern Alps, NZ</div>
+              <div class="layers">
+                <button data-layer="alps" aria-pressed="true">
+                  <span data-icon="mountain-snow"></span>Terrain
+                </button>
+                <button data-layer="elevation" aria-pressed="false">
+                  <span data-icon="layers"></span>Elevation
+                </button>
+              </div>
+              <button
+                id="inspect"
+                class="square"
+                aria-label="Enlarge relief and view map credits"
+                title="View relief and data credits"
+              >
+                <span data-icon="expand"></span>
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <noscript
+        ><p class="wrap">
+          Enable JavaScript to view interactive case studies and zoomable maps. Contact details and
+          official qualification links are available below.
+        </p></noscript
+      >
+      <section class="section wrap" id="projects" aria-labelledby="projects-title">
+        <div class="section-head">
+          <h2 id="projects-title">Selected Projects <sup id="count"></sup></h2>
+          <div class="tools">
+            <label class="select"
+              ><span data-icon="sliders-horizontal"></span><span class="sr">Filter projects by category</span
+              ><select id="project-filter">
+                <option value="">All categories</option></select
+              ><span data-icon="chevron-down"></span
+            ></label>
+            <div class="view-mode">
+              <button class="square" aria-pressed="true" data-view="grid" aria-label="Grid view">
+                <span data-icon="layout-grid"></span>
+              </button>
+              <button class="square" aria-pressed="false" data-view="list" aria-label="List view">
+                <span data-icon="list"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="sr" id="project-status" role="status"></div>
+        <div class="projects" id="project-grid"></div>
+      </section>
+      <section class="section band" id="expertise" aria-labelledby="expertise-title">
+        <div class="wrap">
+          <div class="section-head"><h2 id="expertise-title">Technical Expertise</h2></div>
+          <div id="skills"></div>
+          <div class="field-note">
+            <h3><span data-icon="map"></span> Mineral exploration &amp; spatial reporting</h3>
+            <p>
+              I prepare thematic maps and digital geographic products for mineral exploration and extraction.
+              My work includes subsoil licensing documentation, assessments of development potential, project
+              recommendations and contributions to web mapping tools.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="section wrap" id="gallery" aria-labelledby="gallery-title">
+        <div class="section-head">
+          <h2 id="gallery-title">Map Gallery <sup id="map-count"></sup></h2>
+          <label class="select"
+            ><span data-icon="sliders-horizontal"></span><span class="sr">Filter maps by type</span
+            ><select id="map-filter">
+              <option value="">All map types</option></select
+            ><span data-icon="chevron-down"></span
+          ></label>
+        </div>
+        <div class="sr" role="status" id="map-status"></div>
+        <div id="maps"></div>
+      </section>
+      <section class="section band" id="about" aria-labelledby="about-title">
+        <div class="wrap about-grid">
+          <div>
+            <h2 id="about-title">About</h2>
+            <p class="about-lead">
+              Spatial Scientist specialising in GIS, Remote Sensing and Earth Observation with a background in
+              geography and geology.
+            </p>
+            <a class="plain accent" href="#qualifications"
+              >Qualifications &amp; New Zealand Eligibility <span data-icon="arrow-down"></span
+            ></a>
+          </div>
+          <div class="prose">
+            <p>
+              I combine spatial analysis, satellite imagery processing and automation to support
+              decision-making in environmental monitoring, agriculture, infrastructure and mineral
+              exploration.
+            </p>
+            <p>
+              My technical skills include ArcGIS Pro, ArcGIS Online, QGIS, Python, FME, ESA SNAP, artificial
+              intelligence, machine learning, spatial data management and web mapping.
+            </p>
+            <p>
+              I leverage AI-assisted development and automation to build geospatial applications, optimise
+              spatial data workflows and explore new approaches to solving geographic problems.
+            </p>
+            <p>
+              My Bachelor's degree in Geography has been assessed by
+              <a href="#assessment">NZQA at Level 7</a>. My professional field aligns with Other Spatial
+              Scientist (ANZSCO 232214), a <a href="#green-list">Green List Tier 1</a> occupation.
+            </p>
+            <p>Open to GIS, Spatial Science and Geospatial Analytics opportunities in New Zealand.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section wrap" id="qualifications" aria-labelledby="qualifications-title">
+        <div class="eyebrow"><span class="dash"></span> Qualifications &amp; New Zealand Eligibility</div>
+        <h2 id="qualifications-title">International Qualifications. New Zealand Recognition.</h2>
+        <p class="subhead">
+          My academic qualification has already been assessed by the New Zealand Qualifications Authority, and
+          my professional field aligns with a Green List Tier 1 occupation.
+        </p>
+        <div class="qual-grid">
+          <article id="degree">
+            <h3><span data-icon="graduation-cap"></span> Academic Qualification</h3>
+            <h4>Bachelor of Natural Science (Geography)</h4>
+            <p>L. N. Gumilyov Eurasian National University</p>
+            <dl>
+              <dt>Field of study</dt>
+              <dd>Geography</dd>
+              <dt>Qualification</dt>
+              <dd>Bachelor's Degree</dd>
+              <dt>Year awarded</dt>
+              <dd>2025</dd>
+            </dl>
+            <p class="award">
+              <span data-icon="star"></span>1st place, National Undergraduate Research Competition (NIRS)
+            </p>
+          </article>
+          <article id="assessment">
+            <h3><span data-icon="file-check-2"></span> NZQA Qualification Assessment</h3>
+            <h4>NZQCF <em>Level 7</em></h4>
+            <p class="complete"><span data-icon="circle-check"></span> Assessed on 29 October 2026</p>
+            <p>
+              My overseas Bachelor's degree has been assessed as comparable to a New Zealand Bachelor's degree
+              at Level 7.
+            </p>
+            <button class="document" data-assessment>
+              <img
+                src="assets/preview/assessment.webp"
+                loading="lazy"
+                width="360"
+                height="509"
+                alt="Redacted NZQA recognition statement"
+              /><span
+                >International Qualification Assessment (IQA)<small
+                  >New Zealand Qualifications Authority</small
+                ></span
+              ><span data-icon="expand"></span>
+            </button>
+            <button class="button primary" data-assessment>
+              View NZQA Assessment <span data-icon="expand"></span>
+            </button>
+            <a
+              class="plain accent"
+              href="https://www2.nzqa.govt.nz/international/check-qual/iqa-osa/"
+              target="_blank"
+              rel="noopener"
+              >Verify with NZQA <span data-icon="arrow-up-right"></span
+            ></a>
+            <p class="note">
+              The preview is redacted. NZQA verification requires the original, unmodified PDF, available on
+              request.
+            </p>
+          </article>
+          <article id="green-list">
+            <h3><span data-icon="map-pin"></span> New Zealand Green List</h3>
+            <h4><em>Tier 1</em> Occupation</h4>
+            <p>Other Spatial Scientist (ANZSCO 232214) is listed on New Zealand's Green List Tier 1.</p>
+            <p>
+              My NZQA-assessed Level 7 Bachelor's degree in Geography aligns with the academic field required
+              for this occupation.
+            </p>
+            <a
+              class="plain accent"
+              href="https://www.immigration.govt.nz/work/requirements-for-work-visas/green-list-occupations-qualifications-and-skills/green-list-roles-jobs-we-need-people-for-in-new-zealand/"
+              target="_blank"
+              rel="noopener"
+              >View Official Green List <span data-icon="arrow-up-right"></span
+            ></a>
+            <p class="note">Green List checked on <time datetime="2026-12-14">14 December 2026</time>.</p>
+          </article>
+        </div>
+      </section>
+      <section id="contact" aria-labelledby="contact-title">
+        <div class="wrap contact">
+          <div>
+            <h2 id="contact-title">Let's work on something spatial.</h2>
+            <p class="availability">Open to opportunities in New Zealand.</p>
+            <div class="email">
+              <a href="mailto:anastasiamokienko28@gmail.com">anastasiamokienko28@gmail.com</a
+              ><button class="square" id="copy" aria-label="Copy email address" title="Copy email">
+                <span data-icon="copy"></span>
+              </button>
+            </div>
+            <span role="status" id="copied"></span>
+          </div>
+          <div class="contact-links">
+            <a class="button" href="mailto:anastasiamokienko28@gmail.com?subject=CV%20request"
+              ><span data-icon="arrow-up-right"></span>Request CV</a
+            >
+            <a
+              class="plain"
+              href="https://www.linkedin.com/in/anastasia-mokienko-4a57b5358"
+              target="_blank"
+              rel="noopener"
+              ><span data-icon="linkedin"></span>LinkedIn</a
+            >
+            <a class="plain" href="https://github.com/cdtjkieghk" target="_blank" rel="noopener"
+              ><span data-icon="github"></span>GitHub</a
+            >
+            <a class="plain" href="https://t.me/gisprofessional" target="_blank" rel="noopener">Telegram</a>
+            <a
+              class="plain"
+              href="https://www.facebook.com/profile.php?id=100089185870445"
+              target="_blank"
+              rel="noopener"
+              >Facebook</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        © 2026 Anastasia Mokienko <span>Open to remote work</span
+        ><a href="#overview">Back to top <span data-icon="arrow-up"></span></a>
+      </div>
+    </footer>
+
+    <dialog id="case" aria-labelledby="case-title">
+      <div class="dialog-head">
+        <span class="eyebrow">Project case study</span
+        ><button class="square" aria-label="Close case study" data-close autofocus>
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div id="case-body"></div>
+    </dialog>
+    <dialog id="viewer" aria-labelledby="image-title">
+      <div class="screen">
+        <div class="viewer-top">
+          <h2 id="image-title"></h2>
+          <div class="viewer-tools">
+            <button class="square" id="zoom-out" aria-label="Zoom out">
+              <span data-icon="minus"></span>
+            </button>
+            <button id="fit" aria-label="Fit image to window">100%</button>
+            <button class="square" id="zoom-in" aria-label="Zoom in"><span data-icon="plus"></span></button>
+            <button class="square" id="full" aria-label="Enter full screen">
+              <span data-icon="maximize-2"></span>
+            </button>
+            <button class="square" aria-label="Close viewer" data-close autofocus>
+              <span data-icon="x"></span>
+            </button>
+          </div>
+        </div>
+        <div
+          id="stage"
+          tabindex="0"
+          role="group"
+          aria-label="Image area. Use plus and minus to zoom, arrows to move or change images, and zero to reset."
+        >
+          <img id="art" draggable="false" alt="" /><span id="loading" role="status"></span>
+        </div>
+        <div class="viewer-foot">
+          <button class="square" id="previous" aria-label="Previous image">
+            <span data-icon="chevron-left"></span>
+          </button>
+          <p id="picture-note" aria-live="polite"></p>
+          <button class="square" id="next" aria-label="Next image">
+            <span data-icon="chevron-right"></span>
+          </button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
