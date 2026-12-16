@@ -1131,6 +1131,13 @@ video {
   font-style: normal;
   color: var(--teal);
 }
+#green-list h4 span {
+  display: inline-block;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
 .qual-grid article:target {
   box-shadow: 0 0 0 3px var(--teal);
 }

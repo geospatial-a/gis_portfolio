@@ -758,6 +758,12 @@ dialog::backdrop {
   }
 }
 @media (max-width: 465px) {
+  .credentials b {
+    display: block;
+  }
+  .credentials b:before {
+    display: none;
+  }
   .intro > .eyebrow {
     margin-bottom: 12px;
   }
