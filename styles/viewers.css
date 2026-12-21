@@ -210,16 +210,7 @@ dialog::backdrop {
   .project-buttons .button {
     padding: 12px 13px;
   }
-  .qual-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  #green-list {
-    grid-column: 1/-1;
-  }
-  #green-list .plain {
-    width: auto;
-    margin-right: 22px;
-  }
+
 }
 @media (max-width: 1050px) {
   :root {
@@ -490,7 +481,6 @@ dialog::backdrop {
   .view-mode {
     margin-left: auto;
   }
-  .qual-grid,
   .about-grid {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -712,10 +702,6 @@ dialog::backdrop {
     margin-top: 18px;
     font-size: 21px;
   }
-  .qual-grid {
-    margin-top: 24px;
-  }
-  .qual-grid p,
   .skill p {
     font-size: 15px;
   }

@@ -1,5 +1,47 @@
 // One viewer for the gallery, case-study figures, terrain layers and IQA.
 const showImages = (() => {
+  document.body.insertAdjacentHTML(
+    'beforeend',
+    `
+    <dialog id="viewer" aria-labelledby="image-title">
+      <div class="screen">
+        <div class="viewer-top">
+          <h2 id="image-title"></h2>
+          <div class="viewer-tools">
+            <button class="square" id="zoom-out" aria-label="Zoom out">
+              ${icon('minus')}
+            </button>
+            <button id="fit" aria-label="Fit image to window">100%</button>
+            <button class="square" id="zoom-in" aria-label="Zoom in">${icon('plus')}</button>
+            <button class="square" id="full" aria-label="Enter full screen">
+              ${icon('maximize-2')}
+            </button>
+            <button class="square" aria-label="Close viewer" data-close autofocus>
+              ${icon('x')}
+            </button>
+          </div>
+        </div>
+        <div
+          id="stage"
+          tabindex="0"
+          role="group"
+          aria-label="Image area. Use plus and minus to zoom, arrows to move or change images, and zero to reset."
+        >
+          <img id="art" draggable="false" alt="" /><span id="loading" role="status"></span>
+        </div>
+        <div class="viewer-foot">
+          <button class="square" id="previous" aria-label="Previous image">
+            ${icon('chevron-left')}
+          </button>
+          <p id="picture-note" aria-live="polite"></p>
+          <button class="square" id="next" aria-label="Next image">
+            ${icon('chevron-right')}
+          </button>
+        </div>
+      </div>
+    </dialog>
+  `
+  );
   const viewer = document.querySelector('#viewer');
   const find = (selector) => viewer.querySelector(selector);
   const screenPanel = find('.screen'),
@@ -13,7 +55,16 @@ const showImages = (() => {
     x = clamp(x, Math.max(0, (art.clientWidth * scale - stage.clientWidth) / 2));
     y = clamp(y, Math.max(0, (art.clientHeight * scale - stage.clientHeight) / 2));
     art.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
-    find('#fit').textContent = Math.round(scale * 100) + '%';
+    const fit = find('#fit');
+    fit.textContent = Math.round(scale * 100) + '%';
+    fit.setAttribute('aria-label', fit.textContent + ' — Fit image to window');
+    // Keep keyboard focus inside the dialog when a zoom control reaches its limit.
+    if (
+      (scale >= 8 && document.activeElement === find('#zoom-in')) ||
+      (scale <= 1 && document.activeElement === find('#zoom-out'))
+    ) {
+      fit.focus({ preventScroll: true });
+    }
     find('#zoom-in').disabled = scale >= 8;
     find('#zoom-out').disabled = scale <= 1;
   }
@@ -52,6 +103,7 @@ const showImages = (() => {
     find('#previous').hidden = find('#next').hidden = collection.length < 2;
     reset();
   }
+  find('[data-close]').onclick = () => viewer.close();
   find('#zoom-in').onclick = () => zoom(scale * 1.5);
   find('#zoom-out').onclick = () => zoom(scale / 1.5);
   find('#fit').onclick = reset;
@@ -79,10 +131,15 @@ const showImages = (() => {
     touches.clear();
   });
   viewer.onkeydown = (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === '+' || e.key === '=') zoom(scale * 1.5);
     else if (e.key === '-') zoom(scale / 1.5);
     else if (e.key === '0') reset();
-    else if (e.key.startsWith('Arrow')) {
+    else if (collection[index].document && ['Home', 'End', 'PageUp', 'PageDown'].includes(e.key)) {
+      if (e.key === 'Home' || e.key === 'End') y = e.key === 'Home' ? Infinity : -Infinity;
+      else y += (e.key === 'PageUp' ? 1 : -1) * stage.clientHeight * 0.85;
+      draw();
+    } else if (e.key.startsWith('Arrow')) {
       const horizontal = e.key === 'ArrowLeft' || e.key === 'ArrowRight';
       const dir = ['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 1;
       if (horizontal && collection.length > 1 && (scale === 1 || e.shiftKey)) load(dir);
@@ -103,6 +160,13 @@ const showImages = (() => {
     (e) => {
       if (e.ctrlKey || e.metaKey) return;
       e.preventDefault();
+      if (collection[index].document) {
+        const step = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? stage.clientHeight : 1;
+        x -= e.deltaX * step;
+        y -= e.deltaY * step;
+        draw();
+        return;
+      }
       zoomPoint(scale * Math.exp(-e.deltaY * 0.002), e.clientX, e.clientY);
     },
     { passive: false }

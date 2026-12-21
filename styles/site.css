@@ -201,7 +201,6 @@ p {
 .project-label span,
 .email,
 .contact-links,
-.complete,
 .brand {
   display: inline-flex;
   align-items: center;
@@ -738,15 +737,13 @@ option {
   color: var(--teal);
 }
 .projects,
-#skills,
-.qual-grid {
+#skills {
   display: grid;
   gap: var(--gap);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .project,
-.skill,
-.qual-grid article {
+.skill {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--paper);
@@ -991,8 +988,7 @@ video {
 .skill:nth-child(5) {
   grid-column: span 3;
 }
-.skill h3,
-.qual-grid h3 {
+.skill h3 {
   font-size: 19px;
   letter-spacing: -0.03em;
   display: flex;
@@ -1010,8 +1006,7 @@ video {
   height: 43px;
   flex-shrink: 0;
 }
-.skill p,
-.qual-grid p {
+.skill p {
   font-size: 14px;
   line-height: 1.7;
 }
@@ -1098,122 +1093,6 @@ video {
   color: var(--teal);
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-#qualifications h2 {
-  margin: 16px 0;
-}
-.subhead {
-  max-width: 765px;
-  font-size: 17px;
-}
-.qual-grid {
-  grid-template-columns: 0.94fr 1.06fr 1.2fr;
-  margin-top: 34px;
-  gap: 16px;
-}
-.qual-grid article {
-  padding: clamp(20px, 2vw, 32px);
-}
-.qual-grid h3 {
-  font-size: 16px;
-  gap: 10px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line);
-}
-.qual-grid .icon {
-  color: var(--teal);
-}
-.qual-grid h4 {
-  font-size: clamp(23px, 2vw, 30px);
-  margin-top: 24px;
-}
-.qual-grid em {
-  font-style: normal;
-  color: var(--teal);
-}
-#green-list h4 span {
-  display: inline-block;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.025em;
-}
-.qual-grid article:target {
-  box-shadow: 0 0 0 3px var(--teal);
-}
-.qual-grid p {
-  margin-top: 16px;
-}
-.qual-grid dl {
-  display: grid;
-  grid-template-columns: auto auto;
-  justify-content: space-between;
-  font-size: 14px;
-  gap: 11px;
-  margin: 24px 0;
-  padding: 20px 0;
-  border-block: 1px solid var(--line);
-}
-.qual-grid dt {
-  color: var(--copy);
-}
-.qual-grid dd {
-  text-align: right;
-  font-weight: 540;
-}
-.award {
-  display: flex;
-  gap: 10px;
-}
-.award [data-icon] {
-  margin-top: 3px;
-}
-.complete {
-  color: var(--teal);
-  font-weight: 590;
-}
-.document {
-  width: 100%;
-  text-align: left;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 14px;
-  font-weight: 570;
-  line-height: 1.45;
-  background: var(--band);
-  padding: 13px;
-  border-radius: 12px;
-  margin: 18px 0;
-}
-.document:hover {
-  background: var(--pale);
-}
-.document img {
-  width: 61px;
-  box-shadow: 0 2px 5px #1123221c;
-}
-.document small {
-  font-weight: 430;
-  display: block;
-  margin-top: 6px;
-  color: var(--copy);
-}
-#assessment .button {
-  width: 100%;
-}
-#assessment .button .icon {
-  color: inherit;
-}
-.qual-grid .plain {
-  width: 100%;
-  justify-content: flex-start;
-  margin-top: 9px;
-}
-.qual-grid .note {
-  font-size: 13px;
-  color: var(--light);
-  margin-top: 10px;
 }
 #contact {
   background: #0d3934;

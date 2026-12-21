@@ -9,7 +9,7 @@
       name="description"
       content="Explore Anastasia Mokienko’s GIS portfolio. New Zealand spatial analysis, remote sensing, Python automation, FME and interactive web maps. NZQA Level 7."
     />
-    <link rel="canonical" href="https://cdtjkieghk.github.io/gis_portfolio/" />
+    <link rel="canonical" href="https://geospatial-a.github.io/gis_portfolio/" />
     <meta property="og:type" content="profile" />
     <meta property="og:locale" content="en_NZ" />
     <meta property="og:title" content="Anastasia Mokienko | Spatial Scientist" />
@@ -17,8 +17,8 @@
       property="og:description"
       content="GIS, remote sensing and Earth observation. Explore spatial analysis, machine learning and interactive maps of New Zealand."
     />
-    <meta property="og:url" content="https://cdtjkieghk.github.io/gis_portfolio/" />
-    <meta property="og:image" content="https://cdtjkieghk.github.io/gis_portfolio/assets/portfolio.jpg" />
+    <meta property="og:url" content="https://geospatial-a.github.io/gis_portfolio/" />
+    <meta property="og:image" content="https://geospatial-a.github.io/gis_portfolio/assets/portfolio.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -29,6 +29,16 @@
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <script>
+      // Legacy bookmarks use fragments, which GitHub Pages cannot redirect on the server.
+      function followEmployerBookmark() {
+        const { hash } = location;
+        if (/^#(qualifications(-title)?|assessment|degree|green-list|pathway)$/.test(hash)) {
+          const section = hash.startsWith('#qualifications') ? '' : hash === '#pathway' ? '#green-list' : hash;
+          location.replace('for-employers/' + section);
+        }
+      }
+      followEmployerBookmark();
+      addEventListener('hashchange', followEmployerBookmark);
       try {
         const t = localStorage.getItem('am-theme');
         if (['dark', 'light'].includes(t)) document.documentElement.dataset.theme = t;
@@ -38,6 +48,7 @@
     <link rel="stylesheet" href="styles/site.css" />
     <link rel="stylesheet" href="styles/viewers.css" />
     <script defer src="scripts/icons.js"></script>
+    <script defer src="scripts/common.js"></script>
     <script defer src="scripts/catalogue.js"></script>
     <script defer src="scripts/expertise.js"></script>
     <script defer src="scripts/viewer.js"></script>
@@ -48,9 +59,9 @@
         "@graph": [
           {
             "@type": "Person",
-            "@id": "https://cdtjkieghk.github.io/gis_portfolio/#author",
+            "@id": "https://geospatial-a.github.io/gis_portfolio/#author",
             "name": "Anastasia Mokienko",
-            "url": "https://cdtjkieghk.github.io/gis_portfolio/",
+            "url": "https://geospatial-a.github.io/gis_portfolio/",
             "jobTitle": "Spatial Scientist",
             "email": "anastasiamokienko28@gmail.com",
             "sameAs": [
@@ -76,15 +87,15 @@
           {
             "@type": "CollectionPage",
             "name": "Geospatial portfolio",
-            "author": { "@id": "https://cdtjkieghk.github.io/gis_portfolio/#author" },
+            "author": { "@id": "https://geospatial-a.github.io/gis_portfolio/#author" },
             "inLanguage": "en-NZ",
-            "url": "https://cdtjkieghk.github.io/gis_portfolio/",
+            "url": "https://geospatial-a.github.io/gis_portfolio/",
             "hasPart": [
               {
                 "@type": "CreativeWork",
                 "name": "Jobseeker Support across New Zealand",
                 "description": "Spatiotemporal analysis and 3D visualisation of Jobseeker Support receipt, 2013–2026.",
-                "url": "https://cdtjkieghk.github.io/gis_portfolio/#case-jobseeker"
+                "url": "https://geospatial-a.github.io/gis_portfolio/#case-jobseeker"
               },
               {
                 "@type": "CreativeWork",
@@ -104,7 +115,7 @@
               {
                 "@type": "CreativeWork",
                 "name": "Urban Greening in Astana",
-                "url": "https://cdtjkieghk.github.io/gis_portfolio/#case-ndvi"
+                "url": "https://geospatial-a.github.io/gis_portfolio/#case-ndvi"
               },
               {
                 "@type": "CreativeWork",
@@ -135,7 +146,7 @@
           <a href="#expertise">Expertise</a>
           <a href="#gallery">Map Gallery</a>
           <a href="#about">About</a>
-          <a href="#qualifications">NZ Eligibility</a>
+          <a href="for-employers/">For Employers</a>
           <a class="nav-cv" href="assets/Anastasia-Mokienko-CV.pdf" download aria-label="Download CV (PDF)"
             ><span data-icon="download"></span> <span><span class="mobile-word">Download </span>CV</span></a
           >
@@ -177,11 +188,11 @@
             </p>
             <p class="availability">Available for geospatial opportunities in New Zealand</p>
             <div class="credentials">
-              <a href="#assessment"
+              <a href="for-employers/#assessment"
                 ><span data-icon="badge-check"></span
                 ><span>NZQA-Assessed <b>Level 7 Bachelor's Degree</b></span></a
               >
-              <a href="#green-list"
+              <a href="for-employers/#green-list"
                 ><span data-icon="graduation-cap"></span
                 ><span>New Zealand Green List <b>Tier 1 / Straight to Residence Visa</b></span></a
               >
@@ -243,7 +254,7 @@
       <noscript
         ><p class="wrap">
           Enable JavaScript to view interactive case studies and zoomable maps. Contact details and
-          official qualification links are available below.
+          a link to <a href="for-employers/">For Employers</a> are available on this page.
         </p></noscript
       >
       <section class="section wrap" id="projects" aria-labelledby="projects-title">
@@ -304,8 +315,8 @@
               Spatial Scientist specialising in GIS, Remote Sensing and Earth Observation with a background in
               geography and geology.
             </p>
-            <a class="plain accent" href="#qualifications"
-              >Qualifications &amp; New Zealand Eligibility <span data-icon="arrow-down"></span
+            <a class="plain accent" href="for-employers/"
+              >For Employers <span data-icon="arrow-right"></span
             ></a>
           </div>
           <div class="prose">
@@ -324,102 +335,12 @@
             </p>
             <p>
               My Bachelor's degree in Geography has been assessed by
-              <a href="#assessment">NZQA at Level 7</a>. My professional field aligns with Other Spatial
+              <a href="for-employers/#assessment">NZQA at Level 7</a>. My professional field aligns with Other Spatial
               Scientist (ANZSCO 232214), listed under
-              <a href="#green-list">Green List Tier 1 (Straight to Residence Visa)</a>.
+              <a href="for-employers/#green-list">Green List Tier 1 (Straight to Residence Visa)</a>.
             </p>
             <p>Open to GIS, Spatial Science and Geospatial Analytics opportunities in New Zealand.</p>
           </div>
-        </div>
-      </section>
-      <section class="section wrap" id="qualifications" aria-labelledby="qualifications-title">
-        <div class="eyebrow"><span class="dash"></span> Qualifications &amp; New Zealand Eligibility</div>
-        <h2 id="qualifications-title">International Qualifications. New Zealand Recognition.</h2>
-        <p class="subhead">
-          The New Zealand Qualifications Authority has assessed my degree. My field aligns with an occupation
-          on New Zealand’s Green List under Tier 1 (Straight to Residence Visa).
-        </p>
-        <div class="qual-grid">
-          <article id="degree">
-            <h3><span data-icon="graduation-cap"></span> Academic Qualification</h3>
-            <h4>Bachelor of Natural Science (Geography)</h4>
-            <p>L. N. Gumilyov Eurasian National University</p>
-            <dl>
-              <dt>Field of study</dt>
-              <dd>Geography</dd>
-              <dt>Qualification</dt>
-              <dd>Bachelor's Degree</dd>
-              <dt>Year awarded</dt>
-              <dd>2025</dd>
-            </dl>
-            <p class="award">
-              <span data-icon="star"></span>1st place, National Undergraduate Research Competition (NIRS)
-            </p>
-          </article>
-          <article id="assessment">
-            <h3><span data-icon="file-check-2"></span> NZQA Qualification Assessment</h3>
-            <h4>NZQCF <em>Level 7</em></h4>
-            <p class="complete"><span data-icon="circle-check"></span> Assessed on 29 October 2026</p>
-            <p>
-              My overseas Bachelor's degree has been assessed as comparable to a New Zealand Bachelor's degree
-              at Level 7.
-            </p>
-            <button class="document" data-assessment>
-              <img
-                src="assets/preview/assessment.webp"
-                loading="lazy"
-                width="360"
-                height="509"
-                alt="Redacted NZQA recognition statement"
-              /><span
-                >International Qualification Assessment (IQA)<small
-                  >New Zealand Qualifications Authority</small
-                ></span
-              ><span data-icon="expand"></span>
-            </button>
-            <button class="button primary" data-assessment>
-              View NZQA Assessment <span data-icon="expand"></span>
-            </button>
-            <a
-              class="plain accent"
-              href="https://www2.nzqa.govt.nz/international/check-qual/iqa-osa/"
-              target="_blank"
-              rel="noopener"
-              >Verify with NZQA <span data-icon="arrow-up-right"></span
-            ></a>
-            <p class="note">
-              The preview is redacted. NZQA verification requires the original, unmodified PDF, available on
-              request.
-            </p>
-          </article>
-          <article id="green-list">
-            <h3><span data-icon="map-pin"></span> New Zealand Green List</h3>
-            <h4><em>Tier 1</em> <span>/ Straight to Residence Visa</span></h4>
-            <p>Other Spatial Scientist (ANZSCO 232214) is on New Zealand’s Green List.</p>
-            <p>
-              My NZQA-assessed Level 7 Bachelor's degree in Geography aligns with the academic field required
-              for this occupation.
-            </p>
-            <p>
-              With a qualifying job offer from an accredited New Zealand employer, I can apply directly for
-              residence.
-            </p>
-            <a
-              class="plain accent"
-              href="https://www.immigration.govt.nz/work/requirements-for-work-visas/green-list-occupations-qualifications-and-skills/green-list-roles-jobs-we-need-people-for-in-new-zealand/"
-              target="_blank"
-              rel="noopener"
-              >View Official Green List <span data-icon="arrow-up-right"></span
-            ></a>
-            <a
-              class="plain accent"
-              href="https://www.immigration.govt.nz/visas/straight-to-residence-visa/"
-              target="_blank"
-              rel="noopener"
-              >View Visa Requirements <span data-icon="arrow-up-right"></span
-            ></a>
-            <p class="note">Green List checked on <time datetime="2026-12-16">16 December 2026</time>.</p>
-          </article>
         </div>
       </section>
       <section id="contact" aria-labelledby="contact-title">
@@ -476,43 +397,6 @@
         </button>
       </div>
       <div id="case-body"></div>
-    </dialog>
-    <dialog id="viewer" aria-labelledby="image-title">
-      <div class="screen">
-        <div class="viewer-top">
-          <h2 id="image-title"></h2>
-          <div class="viewer-tools">
-            <button class="square" id="zoom-out" aria-label="Zoom out">
-              <span data-icon="minus"></span>
-            </button>
-            <button id="fit" aria-label="Fit image to window">100%</button>
-            <button class="square" id="zoom-in" aria-label="Zoom in"><span data-icon="plus"></span></button>
-            <button class="square" id="full" aria-label="Enter full screen">
-              <span data-icon="maximize-2"></span>
-            </button>
-            <button class="square" aria-label="Close viewer" data-close autofocus>
-              <span data-icon="x"></span>
-            </button>
-          </div>
-        </div>
-        <div
-          id="stage"
-          tabindex="0"
-          role="group"
-          aria-label="Image area. Use plus and minus to zoom, arrows to move or change images, and zero to reset."
-        >
-          <img id="art" draggable="false" alt="" /><span id="loading" role="status"></span>
-        </div>
-        <div class="viewer-foot">
-          <button class="square" id="previous" aria-label="Previous image">
-            <span data-icon="chevron-left"></span>
-          </button>
-          <p id="picture-note" aria-live="polite"></p>
-          <button class="square" id="next" aria-label="Next image">
-            <span data-icon="chevron-right"></span>
-          </button>
-        </div>
-      </div>
     </dialog>
   </body>
 </html>
