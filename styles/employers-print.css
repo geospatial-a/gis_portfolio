@@ -27,7 +27,7 @@
   .brief-actions,
   .brief-links,
   .assessment-screen,
-  summary,
+  #degree summary,
   dialog,
   #contact:before {
     display: none !important;
@@ -85,6 +85,7 @@
     padding: 4.5pt 7pt;
   }
   .topic [data-icon],
+  .team > summary [data-icon],
   .nz-work [data-icon],
   .occupation {
     display: none;
@@ -120,7 +121,7 @@
     display: block;
     height: 1pt;
   }
-  td .nz-work a:not(.plain),
+  .team-answer .nz-work a,
   .map-samples {
     display: inline;
     padding: 0;
@@ -133,6 +134,36 @@
   }
   tr {
     break-inside: avoid;
+  }
+  .team {
+    font-size: 9.3pt;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .team summary {
+    min-height: 0;
+  }
+  .team > summary {
+    padding: 4.5pt 7pt;
+    font-size: 9.6pt;
+  }
+  .team > details {
+    display: flow-root;
+    break-inside: avoid;
+  }
+  .team > details > summary {
+    float: left;
+    width: 38%;
+    grid-template-columns: 16pt 1fr;
+    align-items: baseline;
+    padding: 5pt 7pt;
+    font-size: inherit;
+    line-height: inherit;
+  }
+  .team-answer {
+    max-width: none;
+    margin-left: 38%;
+    padding: 5pt 7pt;
   }
   tbody tr:hover,
   tbody tr:target {

@@ -14,14 +14,17 @@ all('[data-assessment]').forEach(
       ]))
 );
 
-const degree = $('#degree');
-function followDegreeLink() {
-  if (location.hash !== '#degree') return;
-  degree.open = true;
-  degree.scrollIntoView();
+const disclosures = all('.briefing details');
+function followBriefLink() {
+  const target = disclosures.find((item) => '#' + item.id === location.hash);
+  if (!target) return;
+  for (let item = target; item; item = item.parentElement.closest('details')) {
+    item.open = true;
+  }
+  target.scrollIntoView();
 }
-followDegreeLink();
-addEventListener('hashchange', followDegreeLink);
+followBriefLink();
+addEventListener('hashchange', followBriefLink);
 
 const share = $('#share');
 const label = share.querySelector('[role="status"]');
@@ -50,12 +53,13 @@ share.onclick = async () => {
   }
 };
 
-// Include the complete academic record when printing, then restore the reader's choice.
-let wasOpen;
+// Print the full brief without changing which answers the reader had open.
+let closedBeforePrint;
 addEventListener('beforeprint', () => {
-  wasOpen = degree.open;
-  degree.open = true;
+  closedBeforePrint ??= disclosures.filter((item) => !item.open);
+  for (const item of closedBeforePrint) item.open = true;
 });
 addEventListener('afterprint', () => {
-  degree.open = wasOpen;
+  for (const item of closedBeforePrint || []) item.open = false;
+  closedBeforePrint = null;
 });
