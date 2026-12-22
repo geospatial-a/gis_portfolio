@@ -30,6 +30,7 @@ all('[data-layer]').forEach(
       if (layer === btn.dataset.layer) return;
       layer = btn.dataset.layer;
       all('[data-layer]').forEach((b) => b.setAttribute('aria-pressed', b === btn));
+      if ($('.terrain').classList.contains('interactive')) return;
       const src = 'assets/media/' + layer;
       $('#relief').srcset = src + '-small.webp 820w, ' + src + '.webp 1680w';
       $('#relief').src = src + '.webp';
