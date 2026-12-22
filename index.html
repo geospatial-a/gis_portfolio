@@ -29,13 +29,11 @@
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <script>
-      // Legacy bookmarks use fragments, which GitHub Pages cannot redirect on the server.
+      // Older bookmarks now jump to the same content within the portfolio.
       function followEmployerBookmark() {
         const { hash } = location;
-        if (/^#(qualifications(-title)?|assessment|degree|green-list|pathway)$/.test(hash)) {
-          const section = hash.startsWith('#qualifications') ? '' : hash === '#pathway' ? '#green-list' : hash;
-          location.replace('for-employers/' + section);
-        }
+        if (/^#qualifications(-title)?$/.test(hash)) location.replace('#for-employers');
+        if (hash === '#pathway') location.replace('#green-list');
       }
       followEmployerBookmark();
       addEventListener('hashchange', followEmployerBookmark);
@@ -47,12 +45,14 @@
     <link rel="preload" href="assets/contours.svg" as="image" fetchpriority="high" />
     <link rel="stylesheet" href="styles/site.css" />
     <link rel="stylesheet" href="styles/viewers.css" />
+    <link rel="stylesheet" href="styles/employers.css" />
     <script defer src="scripts/icons.js"></script>
     <script defer src="scripts/common.js"></script>
     <script defer src="scripts/catalogue.js"></script>
     <script defer src="scripts/expertise.js"></script>
     <script defer src="scripts/viewer.js"></script>
     <script defer src="scripts/site.js"></script>
+    <script defer src="scripts/employers.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -144,7 +144,7 @@
           <a href="#overview" aria-current="location">Overview</a>
           <a href="#expertise">Expertise</a>
           <a href="#projects">Projects</a>
-          <a href="for-employers/">For Employers</a>
+          <a href="#for-employers">For Employers</a>
           <a href="#about">About</a>
           <a href="#gallery">Map Gallery</a>
           <a class="nav-cv" href="assets/Anastasia-Mokienko-CV.pdf" download aria-label="Download CV (PDF)"
@@ -188,11 +188,11 @@
             </p>
             <p class="availability">Available for geospatial opportunities in New Zealand</p>
             <div class="credentials">
-              <a href="for-employers/#assessment"
+              <a href="#assessment"
                 ><span data-icon="badge-check"></span
                 ><span>NZQA-Assessed <b>Level 7 Bachelor's Degree</b></span></a
               >
-              <a href="for-employers/#green-list"
+              <a href="#green-list"
                 ><span data-icon="graduation-cap"></span
                 ><span>New Zealand Green List <b>Tier 1 / Straight to Residence Visa</b></span></a
               >
@@ -254,7 +254,7 @@
       <noscript
         ><p class="wrap">
           Enable JavaScript to view interactive case studies and zoomable maps. Contact details and
-          a link to <a href="for-employers/">For Employers</a> are available on this page.
+          <a href="#for-employers">information for employers</a> are available on this page.
         </p></noscript
       >
       <section class="section band" id="expertise" aria-labelledby="expertise-title">
@@ -294,6 +294,242 @@
         <div class="sr" id="project-status" role="status"></div>
         <div class="projects" id="project-grid"></div>
       </section>
+      <section id="for-employers" aria-labelledby="employers-title">
+        <!-- Generated from for-employers/index.html by node scripts/sync-employers.mjs -->
+        <header class="brief-intro">
+          <div class="contours"></div>
+          <div class="wrap">
+            <div class="eyebrow"><span class="dash"></span>Hiring &amp; Employment Overview</div>
+            <h2 id="employers-title">For Employers</h2>
+            <p>Key questions for employers and recruitment partners.</p>
+            <div class="facts">
+              <a href="#assessment">NZQA Level 7</a>
+              <span aria-hidden="true">·</span>
+              <a
+                href="https://www.immigration.govt.nz/work/requirements-for-work-visas/green-list-occupations-qualifications-and-skills/green-list-roles-jobs-we-need-people-for-in-new-zealand/"
+                target="_blank"
+                rel="noopener"
+                >Green List Tier 1</a
+              >
+              <span aria-hidden="true">·</span>
+              <a
+                href="https://www.immigration.govt.nz/visas/straight-to-residence-visa/"
+                target="_blank"
+                rel="noopener"
+                >Straight to Residence Pathway</a
+              >
+            </div>
+            <div class="sharing">
+              <button class="button" id="share" hidden>
+                <span data-icon="copy"></span><span role="status">Copy link</span>
+              </button>
+              <input hidden id="page-url" readonly aria-label="Select and copy the direct link" />
+            </div>
+          </div>
+        </header>
+        <div class="wrap briefing">
+          <table aria-label="Hiring Anastasia Mokienko in New Zealand">
+            <colgroup>
+              <col class="question" />
+              <col />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Employer question</th>
+                <th scope="col">What this means for your team</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="green-list">
+                <th scope="row">Do we need to sponsor your visa?</th>
+                <td>
+                  <strong>I manage and fund my own residence application.</strong> My field aligns with Other
+                  Spatial Scientist (ANZSCO 232214) on
+                  <a
+                    href="https://www.immigration.govt.nz/work/requirements-for-work-visas/green-list-occupations-qualifications-and-skills/green-list-roles-jobs-we-need-people-for-in-new-zealand/"
+                    target="_blank"
+                    rel="noopener"
+                    >Green List Tier 1</a
+                  >. I can apply for the
+                  <a
+                    href="https://www.immigration.govt.nz/visas/straight-to-residence-visa/"
+                    target="_blank"
+                    rel="noopener"
+                    >Straight to Residence Visa</a
+                  >
+                  subject to eligibility.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">What is required from us?</th>
+                <td>
+                  <strong>Employer accreditation and a qualifying job offer.</strong> The residence application
+                  itself requires no separate
+                  <a
+                    href="https://www.immigration.govt.nz/work/for-employers/getting-accreditation-or-approval-to-hire/employer-accreditation-for-the-aewv/aewv-employer-accreditation-and-job-check-process/"
+                    target="_blank"
+                    rel="noopener"
+                    >AEWV Job Check</a
+                  >
+                  or labour market test.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">How soon can you start?</th>
+                <td>
+                  <strong>I can start remote work immediately</strong>, subject to agreed employment
+                  arrangements. I can join your team on site after visa approval.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">How long will the visa process take?</th>
+                <td>
+                  <strong>9 weeks on average</strong> (median), according to
+                  <a
+                    href="https://www.immigration.govt.nz/process-to-apply/waiting-for-a-visa/processing-a-visa-application/how-long-it-takes-to-process-an-application/resident-visa-wait-times/"
+                    target="_blank"
+                    rel="noopener"
+                    >Immigration New Zealand</a
+                  >. Individual processing times vary.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Will we need to cover relocation expenses?</th>
+                <td>
+                  <strong>No.</strong> I cover my own visa, flights, accommodation and relocation expenses.
+                </td>
+              </tr>
+              <tr id="assessment">
+                <th scope="row">Is your qualification recognised in New Zealand?</th>
+                <td>
+                  <strong>Yes.</strong> NZQA assessed my Geography degree as comparable to a New Zealand
+                  <strong>bachelor’s degree at Level 7</strong>.
+                  <div class="assessment-screen">
+                    <button class="document" data-assessment>
+                      <img
+                        src="assets/preview/assessment.webp"
+                        loading="lazy"
+                        width="360"
+                        height="509"
+                        alt="Redacted NZQA recognition statement"
+                      />
+                      <span
+                        >International Qualification Assessment (IQA)
+                        <small>New Zealand Qualifications Authority</small>
+                        <span class="verified"><span data-icon="circle-check"></span> NZQCF Level 7</span>
+                        <small>Assessed on <time datetime="2026-10-29">29 October 2026</time></small>
+                      </span>
+                      <span data-icon="expand"></span>
+                    </button>
+                    <div class="assessment-actions">
+                      <button class="button primary" data-assessment>
+                        View NZQA Assessment <span data-icon="expand"></span>
+                      </button>
+                      <a
+                        class="plain accent"
+                        href="https://www2.nzqa.govt.nz/international/check-qual/iqa-osa/"
+                        target="_blank"
+                        rel="noopener"
+                        >Verify with NZQA <span data-icon="arrow-up-right"></span
+                      ></a>
+                    </div>
+                    <p class="note">
+                      The preview is redacted. NZQA verification requires the original, unmodified PDF,
+                      available on request.
+                    </p>
+                  </div>
+                  <noscript
+                    ><a href="assets/media/assessment-redacted.png"
+                      >View redacted NZQA assessment</a
+                    ></noscript
+                  >
+                  <details id="degree">
+                    <summary>
+                      <span data-icon="graduation-cap"></span>Qualification Details<span
+                        data-icon="chevron-down"
+                      ></span>
+                    </summary>
+                    <div class="qualification">
+                      <strong>Bachelor of Natural Science (Geography)</strong>
+                      <p>L. N. Gumilyov Eurasian National University</p>
+                      <p>Year awarded: 2025 · NZQCF Level 7</p>
+                      <p>NZQA assessment completed on 29 October 2026</p>
+                      <p>1st place, National Undergraduate Research Competition (NIRS)</p>
+                    </div>
+                  </details>
+                  <div class="print-only">
+                    <a
+                      href="https://geospatial-a.github.io/gis_portfolio/for-employers/#assessment"
+                      target="_blank"
+                      rel="noopener"
+                      >View NZQA Assessment</a
+                    >
+                    ·
+                    <a
+                      href="https://www2.nzqa.govt.nz/international/check-qual/iqa-osa/"
+                      target="_blank"
+                      rel="noopener"
+                      >Verify with NZQA</a
+                    >
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">How can we assess your skills before committing?</th>
+                <td>
+                  I welcome technical interviews, live project demonstrations and
+                  <strong>short-term paid remote trials</strong>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Do you have practical experience with NZ data?</th>
+                <td>
+                  <strong>Yes.</strong> My independent
+                  <a href="#case-jobseeker" data-case="jobseeker">Jobseeker Support analysis</a> covers
+                  <strong>66 territorial authorities</strong> and <strong>53 quarterly datasets</strong>. I used
+                  MSD and Stats NZ data in the NZTM2000 coordinate system.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Are you flexible on location?</th>
+                <td>
+                  <strong>Yes.</strong> I’m open to roles throughout New Zealand, including regional locations.
+                  <strong>Christchurch is my preferred base.</strong>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Are you committed to staying long term?</th>
+                <td>
+                  <strong>Yes.</strong> I plan to settle permanently in New Zealand and build a long-term career
+                  with one organisation.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="source-note">
+            Immigration New Zealand requirements and processing times checked on
+            <time datetime="2026-12-21">21 December 2026</time>.
+          </p>
+        </div>
+        <div class="brief-end">
+          <div class="wrap">
+            <h3>Let's discuss how I can contribute to your geospatial team.</h3>
+            <div class="brief-actions">
+              <a class="button primary" href="mailto:anastasiamokienko28@gmail.com"
+                >Get in Touch <span data-icon="arrow-up-right"></span
+              ></a>
+              <a class="button" href="for-employers/">Open standalone page <span data-icon="arrow-right"></span></a>
+              <a class="button" href="assets/Anastasia-Mokienko-CV.pdf" download
+                ><span data-icon="download"></span> Download CV</a
+              >
+              <a class="button" href="for-employers/Anastasia-Mokienko-Employer-Brief.pdf" download
+                ><span data-icon="download"></span>Download One-Pager (PDF)</a
+              >
+            </div>
+          </div>
+        </div>
+        <!-- End employer brief -->
+      </section>
       <section class="section band" id="about" aria-labelledby="about-title">
         <div class="wrap about-grid">
           <div>
@@ -302,8 +538,8 @@
               Spatial Scientist specialising in GIS, Remote Sensing and Earth Observation with a background in
               geography and geology.
             </p>
-            <a class="plain accent" href="for-employers/"
-              >For Employers <span data-icon="arrow-right"></span
+            <a class="plain accent" href="#for-employers"
+              >For Employers <span data-icon="arrow-up"></span
             ></a>
           </div>
           <div class="prose">
@@ -322,9 +558,9 @@
             </p>
             <p>
               My Bachelor's degree in Geography has been assessed by
-              <a href="for-employers/#assessment">NZQA at Level 7</a>. My professional field aligns with Other Spatial
+              <a href="#assessment">NZQA at Level 7</a>. My professional field aligns with Other Spatial
               Scientist (ANZSCO 232214), listed under
-              <a href="for-employers/#green-list">Green List Tier 1 (Straight to Residence Visa)</a>.
+              <a href="#green-list">Green List Tier 1 (Straight to Residence Visa)</a>.
             </p>
             <p>Open to GIS, Spatial Science and Geospatial Analytics opportunities in New Zealand.</p>
           </div>

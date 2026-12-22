@@ -1,3 +1,5 @@
+// Resolve from this shared script so both page depths use the same public preview.
+const statementURL = new URL('../assets/media/assessment-redacted.png', document.currentScript.src).href;
 all('[data-assessment]').forEach(
   (b) =>
     (b.onclick = () =>
@@ -6,7 +8,7 @@ all('[data-assessment]').forEach(
           title: 'NZQA · International Qualifications Recognition Statement',
           alt: 'Redacted statement issued 29 October 2026. Bachelor of Natural Science (Geography) assessed at Level 7. The qualification meets the credit and knowledge requirements for Other Spatial Scientist.',
           document: true,
-          src: '../assets/media/assessment-redacted.png',
+          src: statementURL,
           note: 'Redacted copy · Original PDF available on request for NZQA verification.',
         },
       ]))
@@ -24,7 +26,8 @@ addEventListener('hashchange', followDegreeLink);
 const share = $('#share');
 const label = share.querySelector('[role="status"]');
 const address = $('#page-url');
-const directLink = $('link[rel="canonical"]').href;
+const canonical = $('link[rel="canonical"]').href;
+const directLink = $('#for-employers') ? new URL('for-employers/', canonical).href : canonical;
 let resetShare;
 share.hidden = false;
 share.onclick = async () => {
