@@ -25,6 +25,7 @@
   .contours,
   .sharing,
   .brief-actions,
+  .brief-links,
   .assessment-screen,
   summary,
   dialog,
@@ -51,7 +52,7 @@
     margin: 6pt 0 3pt;
   }
   .brief-intro p {
-    font-size: 10pt;
+    display: none;
   }
   .facts {
     font-size: 9.5pt;
@@ -66,7 +67,7 @@
   th,
   td,
   thead th {
-    padding: 5.5pt 7pt;
+    padding: 5pt 7pt;
   }
   th[scope='row'] {
     padding-left: 23pt;
@@ -102,7 +103,19 @@
   .nz-work li:not(:last-child)::after {
     content: '  ·  ';
   }
-  .nz-work li:nth-child(2)::after {
+  .nz-work .nz-feature {
+    padding: 0;
+    margin-bottom: 1pt;
+  }
+  .nz-feature > span {
+    display: block;
+    font-size: 7.8pt;
+    margin: 0;
+  }
+  .nz-work li.nz-feature::after {
+    display: none;
+  }
+  .nz-work li:nth-child(3)::after {
     content: '';
     display: block;
     height: 1pt;
@@ -138,25 +151,31 @@
     margin: 0;
   }
   .source-note {
-    margin: 6pt 0 8pt;
+    margin: 5pt 0 6pt;
     font-size: 8pt;
   }
   #contact {
+    break-inside: avoid;
     background: none;
     color: var(--ink);
     border-top: 1.5pt solid var(--teal);
   }
   .employer-page #contact .wrap {
-    padding: 10pt 0 0;
+    padding: 7pt 0 0;
   }
   .employer-page #contact h2 {
     font-size: 13pt;
-    margin: 0 0 6pt;
+    margin: 0 0 4pt;
+  }
+  .employer-page .brief-invitation {
+    margin: 0 0 5pt;
+    color: var(--copy);
+    font-size: 9pt;
   }
   .contacts {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 8.5pt;
+    font-size: 8pt;
   }
 }

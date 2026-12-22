@@ -20,7 +20,7 @@ const inline = content
   .replace('href="../#case-jobseeker"', 'href="#case-jobseeker" data-case="jobseeker"')
   .replace('<section id="contact" aria-labelledby="contact-title">', '<div class="brief-end">')
   .replace(/<h2 id="contact-title">([\s\S]*?)<\/h2>/, '<h3>$1</h3>')
-  .replace('href="../">View Portfolio', 'href="for-employers/">Open standalone page')
+  .replace('href="../#for-employers"', 'href="for-employers/"')
   .replace(
     'href="Anastasia-Mokienko-Employer-Brief.pdf"',
     'href="for-employers/Anastasia-Mokienko-Employer-Brief.pdf"'
